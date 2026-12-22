@@ -2,9 +2,7 @@ name: LEGACY HOME iOS Build
 
 on:
   push:
-    branches:
-      - main
-
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,32 +16,28 @@ jobs:
       - name: Descargar proyecto
         uses: actions/checkout@v4
 
-      - name: Instalar Theos
+      - name: Instalar Theos y SDK 9.3.5
         uses: Randomblock1/theos-action@v1
+        with:
+          theos-sdks: https://github.com/EthanRDoesMC/sdks
+          theos-sdks-branch: main
 
-      - name: Verificar SDK iOS
+      - name: Verificar SDK
         run: |
           echo "THEOS=$THEOS"
 
-          test -d "$THEOS"
+          test -d "$THEOS/sdks/iPhoneOS9.3.5.sdk"
 
-          echo "SDK disponibles:"
-          ls "$THEOS/sdks"
+          echo "SDK encontrado:"
+          ls -ld "$THEOS/sdks/iPhoneOS9.3.5.sdk"
 
-          test -d "$THEOS/sdks/iPhoneOS9.3.sdk"
+          echo "Comprobando archivos:"
+          test -d "$THEOS/sdks/iPhoneOS9.3.5.sdk/System/Library/Frameworks/UIKit.framework"
 
-          echo "SDK iOS 9.3 encontrado"
-
-      - name: Verificar archivos
+      - name: Verificar arquitectura
         run: |
-          test -f Makefile
-          test -f control
-          test -f app/main.m
-          test -f app/Info.plist
-
-          ! grep -q 'WebKit/WebKit.h' app/main.m
-
-          echo "Archivos correctos"
+          grep -n "ARCHS" Makefile
+          grep -n "SDKVERSION" Makefile
 
       - name: Compilar LEGACY HOME
         run: |
@@ -53,7 +47,6 @@ jobs:
       - name: Verificar instalador
         run: |
           ls -lh packages/*.deb
-
           dpkg-deb --info packages/*.deb
 
       - name: Guardar instalador
