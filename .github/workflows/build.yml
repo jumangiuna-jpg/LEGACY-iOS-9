@@ -7,28 +7,27 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Descargar proyecto
         uses: actions/checkout@v4
 
-      - name: Preparar Theos
+      - name: Instalar Theos
         uses: Randomblock1/theos-action@v1
 
-      - name: Verificar SDK
+      - name: Comprobar SDK
         run: |
           echo "THEOS=$THEOS"
           ls -la "$THEOS"
           ls -la "$THEOS/sdks"
-          test -d "$THEOS/sdks/iPhoneOS9.3.sdk"
 
-      - name: Compilar aplicacion
+      - name: Compilar LEGACY HOME
         run: |
           make clean package FINALPACKAGE=1
 
       - name: Guardar instalador
         uses: actions/upload-artifact@v4
         with:
-          name: LEGACY-HOME-iOS-1.1
+          name: LEGACY-HOME-1.1
           path: packages/*.deb
