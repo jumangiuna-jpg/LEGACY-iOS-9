@@ -1,0 +1,30 @@
+name: Build LEGACY iOS 9
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Crear paquete Debian
+        run: |
+          mkdir -p build/DEBIAN
+          mkdir -p build/usr/share/legacy-ios-9
+
+          cp control/control build/DEBIAN/control
+          cp source/index.html build/usr/share/legacy-ios-9/
+
+          dpkg-deb --build --root-owner-group build LEGACY-iOS-9.deb
+
+      - name: Guardar instalador
+        uses: actions/upload-artifact@v4
+        with:
+          name: LEGACY-iOS-9
+          path: LEGACY-iOS-9.deb

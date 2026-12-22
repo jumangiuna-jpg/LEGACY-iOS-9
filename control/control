@@ -1,0 +1,9 @@
+Package: com.legacy.ios9
+Name: LEGACY iOS 9
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Portal de servicios para dispositivos iOS 9.
+Maintainer: LEGACY-iOS-9
+Author: LEGACY-iOS-9
+Section: Utilities
+Priority: optional
