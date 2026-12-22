@@ -1,16 +1,19 @@
-# LEGACY iOS 9
+# LEGACY-iOS-9
 
-Proyecto para dispositivos Apple con jailbreak.
+Proyecto publico para dispositivos iOS antiguos.
 
 Dispositivo objetivo:
 - iPad mini 1
 - iOS 9.3.5
 - ARMv7
-- Cydia y Zebra
 
-Objetivos:
-- Portal de servicios.
-- Facebook.
-- WhatsApp Web.
-- YouTube.
-- Compatibilidad con sistemas antiguos.
+Primera aplicacion:
+LEGACY HOME 1.1
+
+Funciones:
+- Facebook
+- WhatsApp Web
+- YouTube
+- Google
+
+Instalacion mediante Cydia y Zebra.

@@ -1,0 +1,9 @@
+Package: com.legacy.ios9
+Name: LEGACY HOME
+Version: 1.1.0
+Architecture: iphoneos-arm
+Description: Centro de aplicaciones para iOS 9.
+Maintainer: jumangiuna-jpg
+Author: LEGACY-iOS-9
+Section: Applications
+Depends: firmware (>= 9.0)

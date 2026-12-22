@@ -1,8 +1,8 @@
-name: Build LEGACY iOS 9
+name: LEGACY HOME iOS Build
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -10,21 +10,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar codigo
+      - name: Descargar proyecto
         uses: actions/checkout@v4
 
-      - name: Crear paquete Debian
+      - name: Preparar Theos y SDK
+        uses: Randomblock1/theos-action@v1
+        with:
+          theos-dir: theos
+          theos-sdks: https://github.com/theos/sdks
+
+      - name: Compilar aplicacion
         run: |
-          mkdir -p build/DEBIAN
-          mkdir -p build/usr/share/legacy-ios-9
-
-          cp control/control build/DEBIAN/control
-          cp source/index.html build/usr/share/legacy-ios-9/
-
-          dpkg-deb --build --root-owner-group build LEGACY-iOS-9.deb
+          make clean package FINALPACKAGE=1
 
       - name: Guardar instalador
         uses: actions/upload-artifact@v4
         with:
-          name: LEGACY-iOS-9
-          path: LEGACY-iOS-9.deb
+          name: LEGACY-HOME-iOS
+          path: packages/*.deb
