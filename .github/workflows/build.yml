@@ -2,8 +2,13 @@ name: LEGACY HOME iOS Build
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -16,18 +21,44 @@ jobs:
       - name: Instalar Theos
         uses: Randomblock1/theos-action@v1
 
-      - name: Comprobar SDK
+      - name: Verificar SDK iOS
         run: |
           echo "THEOS=$THEOS"
-          ls -la "$THEOS"
-          ls -la "$THEOS/sdks"
+
+          test -d "$THEOS"
+
+          echo "SDK disponibles:"
+          ls "$THEOS/sdks"
+
+          test -d "$THEOS/sdks/iPhoneOS9.3.sdk"
+
+          echo "SDK iOS 9.3 encontrado"
+
+      - name: Verificar archivos
+        run: |
+          test -f Makefile
+          test -f control
+          test -f app/main.m
+          test -f app/Info.plist
+
+          ! grep -q 'WebKit/WebKit.h' app/main.m
+
+          echo "Archivos correctos"
 
       - name: Compilar LEGACY HOME
         run: |
-          make clean package FINALPACKAGE=1
+          make clean
+          make package FINALPACKAGE=1
+
+      - name: Verificar instalador
+        run: |
+          ls -lh packages/*.deb
+
+          dpkg-deb --info packages/*.deb
 
       - name: Guardar instalador
         uses: actions/upload-artifact@v4
         with:
-          name: LEGACY-HOME-1.1
+          name: LEGACY-HOME-iOS-1.2
           path: packages/*.deb
+          if-no-files-found: error
