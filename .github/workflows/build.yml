@@ -7,17 +7,21 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
 
     steps:
       - name: Descargar proyecto
         uses: actions/checkout@v4
 
-      - name: Preparar Theos y SDK
+      - name: Preparar Theos
         uses: Randomblock1/theos-action@v1
-        with:
-          theos-dir: theos
-          theos-sdks: https://github.com/theos/sdks
+
+      - name: Verificar SDK
+        run: |
+          echo "THEOS=$THEOS"
+          ls -la "$THEOS"
+          ls -la "$THEOS/sdks"
+          test -d "$THEOS/sdks/iPhoneOS9.3.sdk"
 
       - name: Compilar aplicacion
         run: |
@@ -26,5 +30,5 @@ jobs:
       - name: Guardar instalador
         uses: actions/upload-artifact@v4
         with:
-          name: LEGACY-HOME-iOS
+          name: LEGACY-HOME-iOS-1.1
           path: packages/*.deb
